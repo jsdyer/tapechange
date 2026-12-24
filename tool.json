@@ -1,7 +1,7 @@
 {
   "id": "tapechange",
   "title": "Tape Change",
-  "description": "Race cassettes against eight-tracks over 132 months. Switch from factory output to net shipments to see the lead change.",
+  "description": "Cassettes or 8-tracks? Spot when the two factory measures disagree.",
   "category": "media",
   "tags": [
     "music",
@@ -11,7 +11,11 @@
     "Statistics Canada",
     "records",
     "manufacturing",
-    "cassette"
+    "cassette",
+    "calendar",
+    "cassette vs 8-track",
+    "music quiz",
+    "net shipments"
   ],
   "icon": "cassette-tape",
   "url": "/tapechange/",

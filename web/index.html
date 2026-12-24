@@ -19,7 +19,92 @@
 <img src="./icon.svg" alt=""></div>
 <noscript>Enable JavaScript for the interactive version or open the data below.</noscript>
 <p role="status" id="status">Opening the archive…</p>
-<div id="workspace" class="stack" hidden><section class="deck stack">
+<div id="workspace" class="stack" hidden>
+<nav class="switches" aria-label="Choose an activity">
+  <button data-view="game" aria-controls="puzzle">Spot it</button>
+  <button data-view="calendar" aria-controls="calendar">Calendar</button>
+  <button data-view="deck" aria-controls="player">Tape deck</button>
+</nav>
+<section id="puzzle" class="board" hidden>
+  <div class="stack" id="puzzleTop">
+    <div class="spread">
+      <p class="eyebrow">Spot it · Canada</p>
+      <b id="points"></b>
+    </div>
+    <h2 tabindex="-1" id="task"></h2>
+    <p id="clue">Top = production · Bottom = net shipments</p>
+    <div class="flex legend">
+      <span class="symbol orange"><i>8</i> 8-track</span>
+      <span class="symbol blue"><i>C</i> Cassette</span>
+    </div>
+    <div id="tiles" role="group" aria-labelledby="task"></div>
+    <div class="feedback" role="status">
+      <b id="verdict"></b>
+      <span id="hint"></span>
+    </div>
+    <div class="flex actions">
+      <button id="another" class="primary">New puzzle</button>
+      <button id="reveal">Show answer</button>
+      <button id="challengeLink">Copy puzzle</button>
+    </div>
+  </div>
+  <div class="inspector">
+    <div id="introCard">
+      <div class="duet" aria-hidden="true">
+        <div class="shell eight"><div class="label">STEREO • 8<br><b>PROGRAM 01</b></div><div class="hub"></div></div>
+        <div class="shell tape"><div class="label">SIDE A &nbsp; • &nbsp; C60</div><div class="reels"><i></i><i></i></div></div>
+      </div>
+      <h3>How can the winners differ?</h3>
+      <p>Production counts what factories made that month. Net shipments count what went out, which can include stock from an earlier month. Neither tells us what shoppers bought.</p>
+      <p>Tap a month to see all four numbers from Statistics Canada.</p>
+    </div>
+    <div id="solutions" hidden>
+      <h3>Winning months</h3>
+      <div id="hits" class="flex"></div>
+    </div>
+    <div id="gameDetail" hidden></div>
+    <button class="flat" id="showAll">See the full calendar →</button>
+  </div>
+</section>
+<section id="calendar" hidden>
+  <div class="board" id="overview">
+    <div class="stack" id="calendarTop">
+      <div class="spread">
+        <p class="eyebrow">Canada · 1978–88</p>
+        <button class="flat" id="copyMonth">Copy month</button>
+      </div>
+      <h2 tabindex="-1" id="count"></h2>
+      <p id="denominator"></p>
+      <div class="spread"><div class="flex" id="jumps"></div>
+        <a id="breakdown" class="origin">Calendar CSV ↓</a>
+      </div>
+    </div>
+    <div class="inspector">
+      <div id="summary" aria-live="polite"></div>
+      <div class="flex" id="step">
+        <button id="back" aria-label="Previous calendar month">◀</button>
+        <select aria-label="Choose calendar month" id="calendarMonth"></select>
+        <button id="forward" aria-label="Next calendar month">▶</button>
+      </div>
+      <button id="toGrid" class="flat">Jump to calendar ↓</button>
+      <button id="toDeck" class="flat">Play on the tape deck →</button>
+      <p id="totals" class="small"></p>
+    </div>
+    <div class="stack" id="calendarGrid">
+      <div class="flex legend">
+        <span class="symbol orange"><i>8</i> 8-track</span>
+        <span class="symbol blue"><i>C</i> Cassette</span>
+        <span class="symbol neutral"><i>×</i> Confidential</span>
+        <span class="symbol neutral" id="tieKey"><i>=</i> Tie</span>
+      </div>
+      <p class="small mapHelp">Top = production · Bottom = net shipments. Pick a month.</p>
+      <div id="matrix" role="group" aria-label="Monthly winners. Move with arrow keys."></div>
+    </div>
+  </div>
+  <p class="small" id="description">Production counts what factories made. Net shipments can include older stock and cannot tell us retail sales. A month needs both figures for a stripe to show a winner. A tie means the published values are equal to the nearest thousand.</p>
+</section>
+<div id="player" class="stack" hidden>
+<section class="deck stack">
 <div class="spread"><div class="flex"><button data-mode="made">Production</button><button data-mode="ship">Net shipments</button></div><span id="clock"></span></div>
 <div class="pair decks">
 <article><h2>8-track</h2><div class="shell eight" aria-hidden="true"><div class="label">STEREO • 8<br><b>PROGRAM 01</b></div><div class="hub"></div></div><p class="big" id="eight"></p><div class="line"><i id="bar0"></i></div></article>
@@ -28,7 +113,9 @@
 <p class="small" id="unit"></p><p id="lead"></p>
 <input type="range" id="month" aria-label="Month">
 <div class="spread"><div class="flex" id="transport"><button id="prev" aria-label="Previous month">◀◀</button><button class="primary" id="play">▶ Play</button><button id="next" aria-label="Next month">▶▶</button></div><select id="jump" aria-label="Jump to a month"></select></div>
+<div class="spread"><button id="toCalendar" class="flat">Compare both measures →</button><button class="flat" id="copyDeck">Copy month</button></div>
 </section>
+<details id="deckEvidence"><summary>Source rows for this month</summary><div id="deckDetail"></div></details>
 <section class="panel stack">
 <div class="spread"><h2 id="trend"></h2><span class="eyebrow">1978 to 1988</span></div>
 <div class="flex small"><b class="orange">━━ 8-track</b><b class="blue">┄┄ Cassette</b><span id="range"></span></div>
@@ -36,16 +123,18 @@
 <div class="spread small"><span>Jan 1978</span><span>Dec 1988</span></div>
 <p class="small">Select a point in time above or use the month slider. Gaps show suppressed figures. A tie here means equal rounded values.</p></section>
 <section class="split">
-<div class="panel stack"><p class="eyebrow">Pick a side</p><h2 id="question"></h2><div class="flex"><button id="pick8">8-track</button><button id="pickC">Cassette</button><button id="new">New month</button></div><p role="status" id="answer"></p></div>
+<div class="panel stack"><p class="eyebrow">Pick a side</p><h2 id="question"></h2><div class="flex"><button id="pick8">8-track</button><button id="pickC">Cassette</button><button id="new">New month</button></div><p role="status" id="answer"></p><button class="flat" id="quizProof" hidden>See this month’s source rows →</button></div>
 <div class="panel stack"><h2>One month, two winners</h2><p>In November 1979 factories made 1,662,022 cassettes and 1,536,381 eight-tracks. Net shipments went the other way, with 1,129,025 eight-tracks and 1,054,229 cassettes.</p><div class="flex"><button id="compare">Replay November</button><a href="https://publications.gc.ca/collections/collection_2018/statcan/47-004/CS47-004-8-11.pdf">View Table 1, page 1 ↗</a></div></div>
 </section></div>
+<p id="shareNotice" role="status" hidden></p>
+</div>
 <div class="tools">
 <button id="copy">Copy this view</button><span role="status" id="copied"></span>
 <select id="examples" aria-label="Load another example" hidden></select>
 <a class="btn" href="./series.csv" download="tapechange-2026-12-24.csv">All data ↓ CSV</a>
 <a href="/dialback/">Try Dial Back →</a></div>
 <details id="sources" open><summary>Where the numbers come from</summary>
-<p>Statistics Canada table 16-10-0069-01 reports production and net shipments in thousands, 1978–1988. Checked 2026-12-24.</p><p>In table 16-10-0069-01 the same tape labels occur twice. Production uses v135531 and v135532. Net shipments use v135540 and v135541. In each pair the eight-track comes first. The scanned November bulletin gives exact units. The monthly archive rounds to thousands and marks confidential values with x. Shipments do not measure retail sales. Adapted under the Statistics Canada Open Licence.</p><p><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1610006901">Statistics Canada documentation</a> · <a href="https://www150.statcan.gc.ca/n1/tbl/csv/16100069-eng.zip">ZIP of CSV</a> · <a href="https://publications.gc.ca/collections/collection_2018/statcan/47-004/CS47-004-8-11.pdf">Scanned PDF</a></p>
+<p>Statistics Canada table 16-10-0069-01 reports production and net shipments in thousands, 1978–1988. Checked 2026-12-24.</p><p>In table 16-10-0069-01 the same tape labels occur twice. Production uses v135531 and v135532. Net shipments use v135540 and v135541. In each pair the eight-track comes first. The scanned November bulletin gives exact units. The calendar counts different leaders only when both measures have a single winner. An incomplete month stays visible with a × on the affected stripe. Row numbers include the CSV header as row 1. The monthly archive rounds to thousands and marks confidential values with x. Shipments do not measure retail sales. Adapted under the Statistics Canada Open Licence.</p><p><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1610006901">Statistics Canada documentation</a> · <a href="https://www150.statcan.gc.ca/n1/tbl/csv/16100069-eng.zip">ZIP of CSV</a> · <a href="https://publications.gc.ca/collections/collection_2018/statcan/47-004/CS47-004-8-11.pdf">Scanned PDF</a></p>
 </details>
 <!-- common-use-links -->
 </main>

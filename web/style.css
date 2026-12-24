@@ -539,3 +539,156 @@ h1,
     min-width: 7rem;
   }
 }
+
+/* The tape labels use numbers and letters as well as colour. */
+main { padding-top:.9rem }
+h1 { font-size:clamp(2.3rem,6vw,4.6rem) }
+.lead { margin-bottom:.85rem }
+.intro { margin-top:.4rem }
+.lead img { width:clamp(80px,10vw,115px) }
+#workspace { gap:.7rem }
+.switches { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35rem; scroll-margin-top:.5rem }
+.switches button { background:#271826; color:var(--ink); border:1px solid #ba8e91; border-radius:.45rem }
+.switches [aria-pressed="true"] { background:#ffc46a; color:var(--base); border-color:#ffac56 }
+.board { display:grid; grid-template-columns:1.5fr 1fr; align-items:start; gap:1rem; background:repeating-linear-gradient(0deg,#ffffff05 0 1px,#0001 1px 3px),#241e2b; border:2px solid #8e6663; border-inline:9px solid #995b42; border-radius:14px; box-shadow:0 .35rem #160f1a; padding:1.15rem }
+#overview { grid-template-columns:1.8fr 1fr; grid-template-rows:auto auto; align-content:start; row-gap:.4rem; padding-block:.86rem }
+#overview .inspector { grid-column:2; grid-row:1/3 }
+#calendarGrid { gap:.42rem }
+#calendarGrid .small { margin:0 }
+#puzzleTop { gap:.6rem }
+#calendarTop { gap:.4rem }
+#calendarTop > p,#puzzleTop > p { margin-top:0 }
+#points { color:#1f2434; background:#85e5f1; padding:.2rem .55rem; font:bold .86rem ui-monospace,monospace; border-radius:4px }
+#tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem }
+#tiles button { padding:.3rem .42rem .43rem; border-radius:.4rem; background:#433241; border:2px solid #805d5e; color:#fff3cf; box-shadow:0 4px #110c17 }
+#tiles button:hover,#matrix button:hover { border-color:#fac672 }
+#tiles button[aria-pressed="true"] { box-shadow:0 0 0 2px #fff3cf }
+#tiles button.correct { background:#bded86; border-color:#bded86; color:#213625 }
+#tiles button.missed { border-color:#ff8693; color:#ffb7c3 }
+#tiles b { display:block; font:bold .95rem/1.4 ui-monospace,monospace; letter-spacing:-.03em }
+.orange { --tint:#ffa556 }
+.blue { --tint:#81e4f3 }
+.neutral { --tint:#c9bfc9 }
+.legend { row-gap:.18rem; font-weight:720; font-size:.88rem }
+.symbol { display:inline-flex; align-items:center; gap:.34rem }
+.symbol i,.stripe { font:900 .88rem/1 ui-monospace,monospace; background:var(--tint); color:#231b2b; border-radius:3px; text-align:center }
+.symbol i { padding:.15rem .39rem }
+.stripe { display:block; margin-top:2px; padding:.17rem 0 }
+.stripe.neutral { background:repeating-linear-gradient(120deg,#4e4351 0 4px,#382f44 4px 7px); color:#f5e8d2 }
+.actions { gap:.47rem }
+.actions button,#step button,#step select,#jumps button,#hits button { font-size:.89rem; padding:.5rem .72rem; border-radius:.33rem }
+.flat { padding:.1rem 0; color:#ffca8d; text-decoration:underline; border:0; font-size:.88rem; min-height:2.1rem }
+.flat:hover { color:white; box-shadow:none }
+#shareNotice { font-weight:bold; color:#bce98a; font-size:.88rem; overflow-wrap:anywhere }
+.feedback { min-height:2.6em; padding:.5rem 0; line-height:1.35 }
+.feedback b { color:#bde995; margin-right:.3rem }
+.feedback span { font-size:.92rem }
+.inspector { background:#15121e; border-radius:.55rem; padding:1rem; min-width:0; border:2px inset #836f6a; font-size:.95rem }
+.inspector > .flat { display:block; margin:.5rem auto 0 }
+#introCard { font-size:.93rem }
+#introCard p { margin:.9rem 0 }
+.duet { display:flex; align-items:center; justify-content:center; padding:2.3rem 0; background:repeating-radial-gradient(circle,#6e3f4d 0 1px,transparent 2px 8px); margin-bottom:1rem; border-radius:50% }
+.duet .eight { transform:rotate(-11deg); width:43%; --color:#ffa556 }
+.duet .tape { transform:rotate(9deg); margin-left:-10%; width:56%; --color:#81e4f3 }
+.duet .label { font-size:clamp(.53rem,1.1vw,.77rem) }
+#hits { margin:.35rem 0 .9rem }
+#step { justify-content:center; gap:.4rem; margin-top:1rem }
+#step select { padding-inline:.4rem; flex:1 }
+#step button { width:2.7rem }
+button:disabled { opacity:.53; cursor:default }
+#summary { scroll-margin-top:1rem }
+.stamp { display:inline-block; font:800 1.28rem/1.2 ui-monospace,monospace; letter-spacing:.035em; text-transform:uppercase; color:#ffcb82 }
+.reading { margin-block:.62rem; padding-bottom:.55rem; border-bottom:1px dashed #806f70 }
+.reading h4 { margin:0 0 .25rem; font-size:1rem }
+.reading p { margin:.2rem 0 0 }
+.bar { display:grid; align-items:center; grid-template-columns:4.5rem minmax(0,1fr) 3.3rem; font-size:.91rem; gap:.4rem; font-weight:bold; color:var(--tint) }
+.bar b { text-align:right }
+.track { display:block; background:#3f3340; height:.63rem; border-radius:2px }
+.track i { display:block; height:100%; background:var(--tint); border-radius:2px }
+.unknown { background:repeating-linear-gradient(120deg,#4e4351 0 4px,#292334 4px 6px) }
+.scale,.inspector #totals { font-size:.78rem; line-height:1.4; color:#efd7c1 }
+.inspector #totals { margin-top:.7rem }
+.origin,.evidence,.evidence p { font-size:.82rem }
+.evidence { border:0; padding:.33rem 0 }
+.evidence summary { text-decoration:underline; text-underline-offset:3px }
+.evidence a { display:block; margin-top:.45rem }
+#description { margin:1rem 0 .3rem }
+#matrix { display:grid; gap:3px }
+.columns,.year { display:grid; grid-template-columns:3rem repeat(12,minmax(0,1fr)); align-items:center; gap:3px; font:bold .79rem ui-monospace,monospace; text-align:center }
+.year b { font-size:.9rem }
+.year button { padding:1px; min-height:0; background:#140f18; border-radius:.3rem; border:1px solid transparent; color:var(--ink); outline-offset:0 }
+.year button[aria-pressed="true"] { outline:2px solid white; outline-offset:0; z-index:1 }
+.year button.duel { border-color:#fff2bf }
+.year button .stripe { margin-top:0; padding:.05rem 0; font-size:.76rem; border-radius:2px }
+.year .stripe+.stripe { margin-top:1px }
+.miniMonth { display:none }
+#toGrid { display:none }
+main button:focus-visible,#matrix button:focus-visible { outline:3px solid #cbfa84; outline-offset:2px; z-index:2 }
+#deckEvidence { padding:.7rem 1rem; border:0 }
+#deckDetail { max-width:30rem; margin:1rem auto }
+@media(max-width:1020px) {
+  .board { padding:.85rem; gap:.8rem }
+  .inspector { padding:.73rem }
+  #overview { grid-template-columns:1.62fr 1fr }
+  .columns,.year { font-size:.69rem; grid-template-columns:2.5rem repeat(12,minmax(0,1fr)) }
+}
+@media(max-width:860px) {
+  .board,#overview { grid-template-columns:minmax(0,1fr) }
+  #toGrid { display:block }
+  #overview .inspector { grid-column:auto; grid-row:auto }
+  #calendarGrid { margin-top:.7rem }
+  .inspector { padding:1rem }
+  .duet { max-width:21rem; margin-inline:auto }
+  .board > .stack { gap:.56rem }
+  #tiles button { min-height:4.1rem }
+}
+@media(max-width:540px) {
+  header { font-size:.74rem; padding:.4rem 0; gap:.15rem }
+  header img { width:1.42rem; margin-right:.15rem }
+  main { padding-top:.7rem; width:94% }
+  h1 { font-size:2.23rem }
+  .lead { margin-bottom:.69rem }
+  .intro { margin-top:.3rem; font-size:.94rem; line-height:1.27 }
+  [data-coolcode-commitments] { font-size:.77rem }
+  .switches button { padding:.4rem .18rem; font-size:.89rem }
+  .board { padding:.72rem; border-inline-width:4px }
+  .board h2 { font-size:1.26rem }
+  #puzzleTop,#calendarTop { gap:.42rem }
+  #clue,#denominator,.legend { font-size:.86rem; line-height:1.26 }
+  #tiles { gap:.38rem }
+  #tiles button { padding:.18rem .21rem .26rem; min-height:0; box-shadow:0 2px #0b0910 }
+  #tiles b { font-size:.78rem; line-height:1.38; letter-spacing:-.05em }
+  .stripe { padding:.1rem 0; font-size:.76rem }
+  .feedback { font-size:.91rem }
+  .actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.36rem }
+  .actions button { font-size:.82rem; padding:.32rem .1rem }
+  .legend { gap:.35rem .52rem }
+  .columns { display:none }
+  .year { grid-template-columns:2.45rem repeat(6,minmax(0,1fr)) }
+  .year b { grid-row:span 2; font-size:.83rem }
+  .year button .stripe { padding:.1rem 0 }
+  .miniMonth { display:block; font:bold .72rem ui-monospace,monospace; padding:.09rem 0 .12rem }
+  #matrix { gap:.5rem }
+  .inspector { padding:.75rem }
+}
+@media(max-width:360px) {
+  .board { padding:.53rem }
+  .switches button { font-size:.84rem }
+  #tiles b { font-size:.71rem }
+  #tiles button { padding-inline:.12rem }
+  .year { grid-template-columns:2.25rem repeat(6,minmax(0,1fr)) }
+  #step button { width:2.2rem; padding:.26rem }
+  .deck button { padding:.32rem .42rem }
+  #calendarTop .eyebrow { font-size:.68rem }
+  #clue { font-size:.78rem }
+  #puzzleTop h2 { font-size:1.12rem }
+  #jumps button { font-size:.8rem; padding-inline:.45rem }
+}
+@media print {
+  .switches,.actions,#step,#jumps,.flat { display:none !important }
+  #overview { grid-template-columns:minmax(0,1fr) }
+  #overview .inspector { grid-column:auto; grid-row:auto }
+  #calendarGrid { break-inside:avoid }
+  .board { border:0; padding:.5rem; gap:.5rem; break-inside:avoid }
+  .year .stripe { font-size:.67rem }
+}

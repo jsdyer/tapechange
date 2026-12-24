@@ -13,6 +13,22 @@
     [
       "Try a comparison",
       "month=1979-11&mode=ship"
+    ],
+    [
+      "The two split months",
+      "month=1979-11&mode=ship&view=calendar"
+    ],
+    [
+      "The reverse result",
+      "month=1980-01&mode=made&view=calendar"
+    ],
+    [
+      "One missing figure",
+      "month=1978-04&mode=ship&view=calendar"
+    ],
+    [
+      "Play an 8-track round",
+      "view=game&goal=eight&seed=1978"
     ]
   ],
   "sources": [
@@ -21,5 +37,8 @@
       "url": "https://www150.statcan.gc.ca/n1/tbl/csv/16100069-eng.zip",
       "sha256": "ddb259367c4e0ad78d3e8565ff923f9ac9ea5b53098da7df46f70d5a03df0368"
     }
-  ]
+  ],
+  "slots": 9,
+  "targets": 2,
+  "speed_ms": 360
 }

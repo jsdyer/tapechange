@@ -46,14 +46,17 @@ def read_inputs(fetch):
     return parts
 
 
-def transform(parts):
-    ids = ["v135531", "v135532", "v135540", "v135541"]
+VECTORS = ["v135531", "v135532", "v135540", "v135541"]
+
+
+def transform(parts, records=None):
+    ids = VECTORS
+    positions = {}
     months = [f"{y}-{m:02d}" for y in range(1978, 1989) for m in range(1, 13)]
     result = {}
     with zipfile.ZipFile(io.BytesIO(parts[0])) as z:
-        for r in csv.DictReader(
-            io.StringIO(z.read("16100069.csv").decode("utf-8-sig"))
-        ):
+        reader = csv.DictReader(io.StringIO(z.read("16100069.csv").decode("utf-8-sig")))
+        for number, r in enumerate(reader, start=2):
             if r["VECTOR"] not in ids:
                 continue
             key = r["REF_DATE"], r["VECTOR"]
@@ -66,9 +69,13 @@ def transform(parts):
                 (r["STATUS"] == "x" and r["VALUE"] == "")
                 or (not r["STATUS"] and r["VALUE"])
             )
+            positions[key] = number
             result[key] = int(r["VALUE"]) if r["VALUE"] else None
     ensure(len(result) == len(months) * 4)
     ensure([result["1979-11", k] for k in ids] == [1536, 1662, 1129, 1054])
+    ensure([result["1980-01", k] for k in ids] == [398, 387, 246, 382])
+    if records is not None:
+        records.extend([[positions[m, k] for k in ids] for m in months])
     return [
         [
             "month",
@@ -82,12 +89,23 @@ def transform(parts):
 
 
 def generate(parts):
-    data = transform(parts)
+    records = []
+    data = transform(parts, records)
+    for key in ("slots", "targets", "speed_ms"):
+        ensure(type(CONFIG[key]) is int)
+    ensure(1 <= CONFIG["targets"] < CONFIG["slots"] <= len(data) - 1)
+    ensure(100 <= CONFIG["speed_ms"] <= 60000)
     ensure(len(data) > 1 and all(len(r) == len(data[0]) for r in data))
     dest = io.StringIO()
     csv.writer(dest, lineterminator="\n").writerows(data)
     series = {
         "fields": data[0],
+        "records": records,
+        "vectors": VECTORS,
+        "table": CONFIG["sources"][0]["url"],
+        "slots": CONFIG["slots"],
+        "targets": CONFIG["targets"],
+        "speed": CONFIG["speed_ms"],
         "rows": data[1:],
         "checked": CONFIG["checked"],
         "presets": CONFIG["presets"],
