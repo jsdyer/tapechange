@@ -1,21 +1,18 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import { pair, winner, segments } from "../web/model.mjs";
+import test from "node:test";
+import assert from "node:assert/strict";
+test("The November bulletin reverses the result by measure", () => {
+  const r = ["1979-11", 1536, 1662, 1129, 1054];
+  assert.equal(winner(pair(r, "made")), "Cassette");
+  assert.equal(winner(pair(r, "ship")), "8-track");
+  assert.equal(winner([null, 123]), null);
+  assert.equal(
+    segments(
+      [[1], [null], [0], [2]],
+      0,
+      (n) => n,
+      (n) => n,
+    ),
+    "M0,1M2,0L3,2",
+  );
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
-});
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

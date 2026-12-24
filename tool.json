@@ -1,16 +1,25 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "tapechange",
+  "title": "Tape Change",
+  "description": "Race cassettes against eight-tracks over 132 months. Switch from factory output to net shipments to see the lead change.",
+  "category": "media",
+  "tags": [
+    "music",
+    "1970s",
+    "1980s",
+    "8 track",
+    "Statistics Canada",
+    "records",
+    "manufacturing",
+    "cassette"
+  ],
+  "icon": "cassette-tape",
+  "url": "/tapechange/",
+  "source": "https://github.com/jsdyer/tapechange",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Statistics Canada table 16-10-0069-01 reports production and net shipments in thousands, 1978–1988."
   }
 }

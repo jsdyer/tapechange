@@ -1,0 +1,25 @@
+{
+  "checked": "2026-12-24",
+  "period": "1978–1988",
+  "related": [
+    "dialback",
+    "Dial Back"
+  ],
+  "presets": [
+    [
+      "Opening example",
+      ""
+    ],
+    [
+      "Try a comparison",
+      "month=1979-11&mode=ship"
+    ]
+  ],
+  "sources": [
+    {
+      "file": "source.zip",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/16100069-eng.zip",
+      "sha256": "ddb259367c4e0ad78d3e8565ff923f9ac9ea5b53098da7df46f70d5a03df0368"
+    }
+  ]
+}

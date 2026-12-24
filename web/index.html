@@ -4,37 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+  <title>When did cassettes overtake eight-tracks in Canada? · CoolCode</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="https://coolcode.ca/"><img src="./icon.svg" alt=""> CoolCode.ca</a><a href="#sources" id="source-link">Sources ↓</a><a href="{{SOURCE_URL}}">Code &amp; guide ↗</a></header>
+<main id="main">
+<div class="lead"><div><p class="eyebrow">Statistics Canada · 1978–1988</p>
+<h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+<img src="./icon.svg" alt=""></div>
+<noscript>Enable JavaScript for the interactive version or open the data below.</noscript>
+<p role="status" id="status">Opening the archive…</p>
+<div id="workspace" class="stack" hidden><section class="deck stack">
+<div class="spread"><div class="flex"><button data-mode="made">Production</button><button data-mode="ship">Net shipments</button></div><span id="clock"></span></div>
+<div class="pair decks">
+<article><h2>8-track</h2><div class="shell eight" aria-hidden="true"><div class="label">STEREO • 8<br><b>PROGRAM 01</b></div><div class="hub"></div></div><p class="big" id="eight"></p><div class="line"><i id="bar0"></i></div></article>
+<article><h2>Cassette</h2><div class="shell tape" aria-hidden="true"><div class="label">SIDE A &nbsp; • &nbsp; C60</div><div class="reels"><i></i><i></i></div></div><p class="big" id="cassette"></p><div class="line"><i id="bar1"></i></div></article>
+</div>
+<p class="small" id="unit"></p><p id="lead"></p>
+<input type="range" id="month" aria-label="Month">
+<div class="spread"><div class="flex" id="transport"><button id="prev" aria-label="Previous month">◀◀</button><button class="primary" id="play">▶ Play</button><button id="next" aria-label="Next month">▶▶</button></div><select id="jump" aria-label="Jump to a month"></select></div>
+</section>
+<section class="panel stack">
+<div class="spread"><h2 id="trend"></h2><span class="eyebrow">1978 to 1988</span></div>
+<div class="flex small"><b class="orange">━━ 8-track</b><b class="blue">┄┄ Cassette</b><span id="range"></span></div>
+<svg id="graph" viewBox="0 0 900 195" role="img" aria-label="Monthly series"></svg>
+<div class="spread small"><span>Jan 1978</span><span>Dec 1988</span></div>
+<p class="small">Select a point in time above or use the month slider. Gaps show suppressed figures. A tie here means equal rounded values.</p></section>
+<section class="split">
+<div class="panel stack"><p class="eyebrow">Pick a side</p><h2 id="question"></h2><div class="flex"><button id="pick8">8-track</button><button id="pickC">Cassette</button><button id="new">New month</button></div><p role="status" id="answer"></p></div>
+<div class="panel stack"><h2>One month, two winners</h2><p>In November 1979 factories made 1,662,022 cassettes and 1,536,381 eight-tracks. Net shipments went the other way, with 1,129,025 eight-tracks and 1,054,229 cassettes.</p><div class="flex"><button id="compare">Replay November</button><a href="https://publications.gc.ca/collections/collection_2018/statcan/47-004/CS47-004-8-11.pdf">View Table 1, page 1 ↗</a></div></div>
+</section></div>
+<div class="tools">
+<button id="copy">Copy this view</button><span role="status" id="copied"></span>
+<select id="examples" aria-label="Load another example" hidden></select>
+<a class="btn" href="./series.csv" download="tapechange-2026-12-24.csv">All data ↓ CSV</a>
+<a href="/dialback/">Try Dial Back →</a></div>
+<details id="sources" open><summary>Where the numbers come from</summary>
+<p>Statistics Canada table 16-10-0069-01 reports production and net shipments in thousands, 1978–1988. Checked 2026-12-24.</p><p>In table 16-10-0069-01 the same tape labels occur twice. Production uses v135531 and v135532. Net shipments use v135540 and v135541. In each pair the eight-track comes first. The scanned November bulletin gives exact units. The monthly archive rounds to thousands and marks confidential values with x. Shipments do not measure retail sales. Adapted under the Statistics Canada Open Licence.</p><p><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1610006901">Statistics Canada documentation</a> · <a href="https://www150.statcan.gc.ca/n1/tbl/csv/16100069-eng.zip">ZIP of CSV</a> · <a href="https://publications.gc.ca/collections/collection_2018/statcan/47-004/CS47-004-8-11.pdf">Scanned PDF</a></p>
+</details>
+<!-- common-use-links -->
+</main>
+<footer><span>By Jeffrey Dyer</span><span>Choices stay in this tab. Shared links include the selected view.</span>{{ISSUE_LINK}}</footer>
+</body></html>
